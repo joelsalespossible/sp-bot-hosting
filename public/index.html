@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale Possible Bot Hosting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050510;
+      --surface: #0d0d1f;
+      --border: #1a1a2e;
+      --red: #E63946;
+      --red-hover: #c62833;
+      --text: #ffffff;
+      --text-muted: #8888aa;
+      --green: #22c55e;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top nav */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: rgba(5, 5, 16, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      border-radius: 6px;
+    }
+
+    .nav-logo span {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 10rem 2rem 6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(230, 57, 70, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230, 57, 70, 0.12);
+      border: 1px solid rgba(230, 57, 70, 0.3);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .red { color: var(--red); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    /* Pricing cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: left;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .pricing-card:hover {
+      border-color: rgba(230, 57, 70, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--red);
+    }
+
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .pricing-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .pricing-period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* Steps indicator */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 4rem auto 3rem;
+      max-width: 600px;
+      padding: 0 2rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step-item.active { color: var(--text); }
+    .step-item.completed { color: var(--green); }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      border-color: var(--red);
+      background: var(--red);
+      color: white;
+    }
+
+    .step-item.completed .step-num {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      margin: 0 8px;
+    }
+
+    .step-line.completed { background: var(--green); }
+
+    /* Form section */
+    .form-section {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%238888aa' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--red);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-error.show { display: block; }
+
+    /* Channel selection */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .channel-grid { grid-template-columns: 1fr; }
+    }
+
+    .channel-option {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .channel-option:hover { border-color: var(--text-muted); }
+
+    .channel-option.selected {
+      border-color: var(--red);
+      background: rgba(230, 57, 70, 0.08);
+    }
+
+    .channel-option input {
+      display: none;
+    }
+
+    .channel-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .channel-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .channel-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Slack OAuth button */
+    .slack-connect {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .slack-connect.show { display: block; }
+
+    .slack-connect-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slack-connect-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .slack-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #4a154b;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .slack-btn:hover { background: #611f69; }
+
+    .slack-connected {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Telegram/Discord token fields */
+    .token-fields {
+      display: none;
+      margin-top: 1rem;
+    }
+
+    .token-fields.show { display: block; }
+
+    /* Plan selector */
+    .plan-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .plan-options { grid-template-columns: 1fr; }
+    }
+
+    .plan-option {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .plan-option:hover { border-color: var(--text-muted); }
+
+    .plan-option.selected {
+      border-color: var(--red);
+      background: rgba(230, 57, 70, 0.08);
+    }
+
+    .plan-option input { display: none; }
+
+    .plan-opt-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .plan-opt-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .plan-opt-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-opt-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Success page */
+    .success-page {
+      text-align: center;
+      padding: 6rem 2rem;
+      display: none;
+    }
+
+    .success-page.show { display: block; }
+
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .success-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .bot-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+
+    .bot-details h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .bot-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bot-detail-row:last-child { border-bottom: none; }
+
+    .bot-detail-label { font-size: 0.85rem; color: var(--text-muted); }
+    .bot-detail-value { font-size: 0.85rem; font-weight: 600; }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Pages */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="top-nav">
+  <a href="#" class="nav-logo">
+    <span>SCALE POSSIBLE</span>
+  </a>
+  <div class="nav-links">
+    <a href="#pricing">Pricing</a>
+    <a href="#get-started">Get Started</a>
+  </div>
+</nav>
+
+<!-- PAGE 1: Landing + Pricing -->
+<div id="page-landing" class="page active">
+  <section class="hero" id="pricing">
+    <div class="hero-inner">
+      <div class="hero-badge">Self-Hosted AI Agents</div>
+      <h1>Deploy a <span class="red">Private AI Agent</span><br>For Your Business</h1>
+      <p class="hero-sub">Your own OpenClaw or Hermes agent, connected to your Slack, Telegram, or Discord. Fully hosted on our infrastructure. One price, everything included.</p>
+    </div>
+  </section>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Basic Bot</div>
+      <div class="pricing-desc">Your own AI agent that talks to your team. Connects to one messaging platform.</div>
+      <div class="pricing-price">$50<span>/mo</span></div>
+      <div class="pricing-period">billed monthly</div>
+      <ul class="pricing-features">
+        <li>OpenClaw or Hermes agent</li>
+        <li>Connects to Slack OR Telegram OR Discord</li>
+        <li>Basic configuration included</li>
+        <li>Dedicated Railway deployment</li>
+        <li>Your own bot identity</li>
+      </ul>
+      <button class="btn btn-primary" onclick="showPage(2)">Get Started</button>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-name">API Tier</div>
+      <div class="pricing-desc">Everything in Basic, plus API access for integrations and custom workflows.</div>
+      <div class="pricing-price">$200<span>/mo</span></div>
+      <div class="pricing-period">billed monthly</div>
+      <ul class="pricing-features">
+        <li>Everything in Basic</li>
+        <li>API key for external integrations</li>
+        <li>Webhook support</li>
+        <li>Higher message limits</li>
+        <li>Priority configuration</li>
+      </ul>
+      <button class="btn btn-primary" onclick="showPage(2)">Get Started</button>
+    </div>
+  </div>
+
+  <section class="form-section" id="get-started" style="margin-top: 4rem;">
+    <div class="steps-bar">
+      <div class="step-item active" id="step-indicator-1">
+        <div class="step-num">1</div>
+        <span>Sign Up</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-indicator-2">
+        <div class="step-num">2</div>
+        <span>Configure</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-indicator-3">
+        <div class="step-num">3</div>
+        <span>Pay</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-indicator-4">
+        <div class="step-num">4</div>
+        <span>Live</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 2: Sign Up -->
+<div id="page-signup" class="page">
+  <section class="hero" style="padding-bottom: 2rem;">
+    <div class="hero-inner">
+      <div class="hero-badge">Step 1 of 4</div>
+      <h1>Create Your <span class="red">Account</span></h1>
+      <p class="hero-sub">Set up your company and bot in under 5 minutes.</p>
+    </div>
+  </section>
+
+  <div class="form-section">
+    <div class="form-card">
+      <div class="form-title">Company Details</div>
+      <div class="form-sub">Tell us about your company.</div>
+
+      <form id="signup-form" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Company Name</label>
+          <input type="text" id="company-name" class="form-input" placeholder="Acme Corp" required>
+          <div class="form-error" id="company-name-error">Company name is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Work Email</label>
+          <input type="email" id="email" class="form-input" placeholder="you@company.com" required>
+          <div class="form-error" id="email-error">Valid email is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="At least 8 characters" required minlength="8">
+          <div class="form-hint">Minimum 8 characters</div>
+          <div class="form-error" id="password-error">Password must be at least 8 characters</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Plan</label>
+          <div class="plan-options">
+            <label class="plan-option selected" onclick="selectPlan('basic')">
+              <input type="radio" name="plan" value="basic" checked>
+              <div class="plan-opt-name">Basic Bot</div>
+              <div class="plan-opt-price">$50<span>/mo</span></div>
+              <div class="plan-opt-desc">Slack, Telegram, or Discord</div>
+            </label>
+            <label class="plan-option" onclick="selectPlan('api')">
+              <input type="radio" name="plan" value="api">
+              <div class="plan-opt-name">API Tier</div>
+              <div class="plan-opt-price">$200<span>/mo</span></div>
+              <div class="plan-opt-desc">Includes API access</div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="signup-btn">
+          <span id="signup-btn-text">Continue to Bot Setup</span>
+          <span class="spinner" id="signup-spinner" style="display:none;"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: Bot Configuration -->
+<div id="page-configure" class="page">
+  <section class="hero" style="padding-bottom: 2rem;">
+    <div class="hero-inner">
+      <div class="hero-badge">Step 2 of 4</div>
+      <h1>Configure Your <span class="red">Bot</span></h1>
+      <p class="hero-sub">Give your bot a name and connect your messaging channel.</p>
+    </div>
+  </section>
+
+  <div class="form-section">
+    <div class="form-card">
+      <div class="form-title">Bot Identity</div>
+      <div class="form-sub">What do you want to call your bot?</div>
+
+      <form id="configure-form" onsubmit="handleConfigure(event)">
+        <div class="form-group">
+          <label class="form-label">Bot Name</label>
+          <input type="text" id="bot-name" class="form-input" placeholder="Acme Sales Bot" required>
+          <div class="form-hint">If you leave this blank, we'll call it "[Your Company] Bot"</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Agent Type</label>
+          <select id="agent-type" class="form-select">
+            <option value="openclaw">OpenClaw (general purpose)</option>
+            <option value="hermes">Hermes (orchestration focused)</option>
+          </select>
+          <div class="form-hint">OpenClaw is best for sales, support, and general chat. Hermes is built for multi-agent coordination.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Messaging Channels</label>
+          <div class="channel-grid">
+            <label class="channel-option" onclick="selectChannel('slack')">
+              <input type="radio" name="channel" value="slack" required>
+              <span class="channel-icon">🔵</span>
+              <div class="channel-name">Slack</div>
+              <div class="channel-desc">Team chat</div>
+            </label>
+            <label class="channel-option" onclick="selectChannel('telegram')">
+              <input type="radio" name="channel" value="telegram">
+              <span class="channel-icon">✈️</span>
+              <div class="channel-name">Telegram</div>
+              <div class="channel-desc">Messaging app</div>
+            </label>
+            <label class="channel-option" onclick="selectChannel('discord')">
+              <input type="radio" name="channel" value="discord">
+              <span class="channel-icon">🎮</span>
+              <div class="channel-name">Discord</div>
+              <div class="channel-desc">Community chat</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Slack OAuth section -->
+        <div class="slack-connect" id="slack-connect-box">
+          <div class="slack-connect-title">🔵 Connect Slack Workspace</div>
+          <div class="slack-connect-desc">Click the button below to install the Scale Possible Bot app to your Slack workspace. You'll need to be an admin of the workspace.</div>
+          <button type="button" class="slack-btn" id="slack-oauth-btn" onclick="startSlackOAuth()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+            Add to Slack
+          </button>
+          <div id="slack-connected-msg" class="slack-connected" style="display:none; margin-top: 1rem;">
+            ✓ Slack workspace connected
+          </div>
+        </div>
+
+        <!-- Telegram token fields -->
+        <div class="token-fields" id="telegram-fields">
+          <div class="form-group">
+            <label class="form-label">Telegram BotFather Token</label>
+            <input type="text" id="telegram-token" class="form-input" placeholder="123456789:ABCdefGhIJKlmNoPQRstuVWXyz">
+            <div class="form-hint">Create a bot via <strong>@BotFather</strong> in Telegram, then paste the token here. <a href="#" style="color: var(--red);">Guide</a></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Telegram User ID</label>
+            <input type="text" id="telegram-user-id" class="form-input" placeholder="123456789">
+            <div class="form-hint">Find your ID by messaging <strong>@userinfobot</strong> on Telegram. <a href="#" style="color: var(--red);">Guide</a></div>
+          </div>
+        </div>
+
+        <!-- Discord token fields -->
+        <div class="token-fields" id="discord-fields">
+          <div class="form-group">
+            <label class="form-label">Discord Bot Token</label>
+            <input type="text" id="discord-token" class="form-input" placeholder="MzXXXXXXXXXXXXXXXXXX.XXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXX">
+            <div class="form-hint">Create a bot application in the Discord Developer Portal and paste the token here. <a href="#" style="color: var(--red);">Guide</a></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Discord Server ID</label>
+            <input type="text" id="discord-server-id" class="form-input" placeholder="123456789012345678">
+            <div class="form-hint">Right-click your server name in Discord and select "Copy Server ID". <a href="#" style="color: var(--red);">Guide</a></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="configure-btn">
+          <span id="configure-btn-text">Continue to Payment</span>
+          <span class="spinner" id="configure-spinner" style="display:none;"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: Payment -->
+<div id="page-payment" class="page">
+  <section class="hero" style="padding-bottom: 2rem;">
+    <div class="hero-inner">
+      <div class="hero-badge">Step 3 of 4</div>
+      <h1>Complete <span class="red">Payment</span></h1>
+      <p class="hero-sub">You're all set. Just confirm your plan and pay.</p>
+    </div>
+  </section>
+
+  <div class="form-section">
+    <div class="form-card">
+      <div class="form-title">Order Summary</div>
+
+      <div class="bot-details" id="payment-summary">
+        <h3>Your Bot</h3>
+        <div class="bot-detail-row">
+          <span class="bot-detail-label">Bot Name</span>
+          <span class="bot-detail-value" id="summary-bot-name">—</span>
+        </div>
+        <div class="bot-detail-row">
+          <span class="bot-detail-label">Agent Type</span>
+          <span class="bot-detail-value" id="summary-agent">—</span>
+        </div>
+        <div class="bot-detail-row">
+          <span class="bot-detail-label">Channel</span>
+          <span class="bot-detail-value" id="summary-channel">—</span>
+        </div>
+        <div class="bot-detail-row">
+          <span class="bot-detail-label">Plan</span>
+          <span class="bot-detail-value" id="summary-plan">—</span>
+        </div>
+        <div class="bot-detail-row">
+          <span class="bot-detail-label">Monthly</span>
+          <span class="bot-detail-value" id="summary-price">—</span>
+        </div>
+      </div>
+
+      <div id="payment-form-container">
+        <div id="payment-spinner" style="text-align: center; padding: 2rem;">
+          <span class="spinner" style="width: 32px; height: 32px; border-width: 3px;"></span>
+          <p style="margin-top: 1rem; color: var(--text-muted);">Loading payment form...</p>
+        </div>
+      </div>
+
+      <div id="payment-error" class="form-error" style="text-align: center; margin-top: 1rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: Success -->
+<div id="page-success" class="page">
+  <div class="success-page show">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Your Bot is Live!</div>
+    <p class="success-sub">Everything is configured and running. Your AI agent is now connected to your messaging platform.</p>
+
+    <div class="bot-details">
+      <h3>Your Deployment</h3>
+      <div class="bot-detail-row">
+        <span class="bot-detail-label">Bot Name</span>
+        <span class="bot-detail-value" id="success-bot-name">—</span>
+      </div>
+      <div class="bot-detail-row">
+        <span class="bot-detail-label">Status</span>
+        <span class="bot-detail-value" style="color: var(--green);">● Live</span>
+      </div>
+      <div class="bot-detail-row">
+        <span class="bot-detail-label">Endpoint</span>
+        <span class="bot-detail-value" id="success-endpoint">—</span>
+      </div>
+      <div class="bot-detail-row">
+        <span class="bot-detail-label">Monthly</span>
+        <span class="bot-detail-value" id="success-price">—</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="#" class="btn btn-primary" style="width: auto; padding: 14px 32px;">Open Bot Dashboard</a>
+      <a href="mailto:support@scalepossible.com" class="btn btn-secondary" style="width: auto; padding: 14px 32px;">Contact Support</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>&copy; 2026 Scale Possible. All rights reserved.</p>
+</footer>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="/app.js"></script>
+</body>
+</html>
