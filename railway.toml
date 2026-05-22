@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+
+[build.nixpacks]
+plan = "nodejs"
+
+[deploy]
+startCommand = "npm start"
+healthCheckPath = "/"
